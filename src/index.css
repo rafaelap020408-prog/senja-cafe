@@ -1,0 +1,88 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --brand-primary: #8B5E3C;
+    --brand-dark: #2B1D14;
+    --brand-amber: #D97706;
+    --bg-cream: #FAF6F1;
+    --surface-sand: #F1E9DF;
+    --surface-card: #FFFFFF;
+    --border-warm: #D8CFC4;
+    --status-success: #2E7D32;
+    --status-danger: #C62828;
+    --status-warning-bg: #FDF0DC;
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background-color: var(--bg-cream);
+    color: var(--brand-dark);
+    overflow-x: hidden;
+    -webkit-tap-highlight-color: rgba(139, 94, 60, 0.14);
+  }
+
+  h1, h2, h3, h4, h5, h6, .font-heading {
+    font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  }
+
+  button,
+  [role="button"],
+  a,
+  select,
+  input {
+    touch-action: manipulation;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+.pb-safe {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+/* Print styling for POS thermal receipts */
+@media print {
+  body * {
+    visibility: hidden;
+  }
+
+  #thermal-receipt-print-area,
+  #thermal-receipt-print-area * {
+    visibility: visible;
+  }
+
+  #thermal-receipt-print-area {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 80mm;
+    margin: 0 auto;
+    padding: 10px;
+    background: white;
+    color: black;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+  }
+
+  @page {
+    size: 80mm auto;
+    margin: 5mm;
+  }
+}

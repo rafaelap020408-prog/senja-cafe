@@ -1,0 +1,6 @@
+{
+  "name": "Senja Cafe POS",
+  "description": "Sistem Point of Sale (POS) internal Senja Cafe dengan manajemen menu, kasir pintar, stock masuk, role-based access, dan kitchen display order.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
